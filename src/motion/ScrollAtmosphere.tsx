@@ -62,7 +62,7 @@ export function ScrollAtmosphere() {
     <>
       <div
         aria-hidden="true"
-        className="fixed inset-0 -z-20 pointer-events-none odos-grid-bg bg-[#101010]"
+        className="fixed inset-0 z-0 pointer-events-none odos-grid-bg"
       >
         <div
           ref={orbPrimaryRef}

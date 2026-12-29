@@ -86,7 +86,7 @@ export function ScrollVideoBackdrop({
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ${
+      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-700 ${
         ready ? "opacity-85" : "opacity-0"
       }`}
     >

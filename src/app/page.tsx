@@ -54,7 +54,7 @@ export default async function HomePage() {
         <ScrollProgressBar />
 
         <ScrollChoreography>
-          <main>
+          <main className="relative z-10">
             {/* Beat 1: Full-Bleed Architectural Hero over Scroll-Scrubbed Video */}
             <section
               data-beat="01"
@@ -455,7 +455,7 @@ export default async function HomePage() {
         </ScrollChoreography>
 
         {/* Beat 11: Monumental Closing & Footer */}
-        <footer data-beat="11" className="py-24 px-5 sm:px-8 bg-[#101010]">
+        <footer data-beat="11" className="relative z-10 py-24 px-5 sm:px-8 bg-[#101010]">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8">
             <div className="space-y-3">
               <p className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em]">
@@ -476,7 +476,7 @@ export default async function HomePage() {
               <Link href="/episodes" className="hover:text-[#F47735]">
                 /EPISODES
               </Link>
-              <Link href="/admin" className="hover:text-[#F47735]">
+              <Link href="/admin" prefetch={false} className="hover:text-[#F47735]">
                 /ADMIN
               </Link>
             </div>
