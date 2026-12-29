@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -216,6 +217,9 @@ export default async function EpisodeDetailPage({ params }: PageProps) {
             <AudioPlayerDock
               audioUrl={episode.audio_url}
               title={episode.title}
+              slug={episode.slug}
+              episodeNumber={episode.episode_number}
+              guestName={episode.guest?.full_name ?? null}
             />
           ) : null}
 

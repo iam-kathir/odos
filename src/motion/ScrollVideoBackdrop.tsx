@@ -45,8 +45,8 @@ function findNearestLoaded(
 
 /**
  * 60fps Apple-grade Canvas Frame Sequence Scrubber.
- * Eliminates HTML5 <video> seek decode stalls by preloading WebP frames
- * progressively and drawing only when the active frame changes.
+ * Uses adaptive stride (50-frame cadence on mobile/save-data, 150 on desktop)
+ * and 350ms frame-zero fade-in with non-blocking initial paint.
  */
 export function ScrollVideoBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -61,6 +61,15 @@ export function ScrollVideoBackdrop() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
+    const navConn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean };
+      }
+    ).connection;
+    const useLeanStride =
+      Boolean(navConn?.saveData) || window.innerWidth < 640;
+    const stride = useLeanStride ? 3 : 1;
 
     let disposed = false;
     const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
@@ -110,18 +119,17 @@ export function ScrollVideoBackdrop() {
         img.src = frameUrl(idx);
       });
 
-    // Prioritize frame 0, then coarse keyframes, then fill remaining frames in small batches
     const loadSequence = async () => {
       await loadSingle(0);
       if (disposed || prefersReducedMotion) return;
 
       const keyIndices: number[] = [];
-      for (let i = 5; i < TOTAL_FRAMES; i += 5) keyIndices.push(i);
+      for (let i = 6; i < TOTAL_FRAMES; i += 6) keyIndices.push(i);
       await Promise.all(keyIndices.map(loadSingle));
 
       const rest: number[] = [];
-      for (let i = 1; i < TOTAL_FRAMES; i++) {
-        if (i % 5 !== 0) rest.push(i);
+      for (let i = stride; i < TOTAL_FRAMES; i += stride) {
+        if (i % 6 !== 0) rest.push(i);
       }
 
       const batchSize = 8;
@@ -168,7 +176,7 @@ export function ScrollVideoBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${
+      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-350 ${
         ready ? "opacity-85" : "opacity-0"
       }`}
     >

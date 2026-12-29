@@ -6,6 +6,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { ToastProvider } from "@/motion/ToastProvider";
+import { GlobalAudioProvider } from "@/context/GlobalAudioContext";
+import { GlobalMiniPlayer } from "@/components/GlobalMiniPlayer";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -89,7 +91,12 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <GlobalAudioProvider>
+            {children}
+            <GlobalMiniPlayer />
+          </GlobalAudioProvider>
+        </ToastProvider>
       </body>
     </html>
   );

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, ViewTransition } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mic2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mic2, Play } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -12,6 +12,7 @@ import {
   useVelocity,
 } from "motion/react";
 import { LiquidBookmark } from "@/motion/LiquidBookmark";
+import { useGlobalAudio } from "@/context/GlobalAudioContext";
 import type { PublicEpisodeWithGuest } from "@/lib/data/publicQueries";
 
 function formatDuration(seconds: number | null): string | null {
@@ -104,7 +105,9 @@ function EpisodeRailGallery({
   episodes: PublicEpisodeWithGuest[];
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const { playEpisode } = useGlobalAudio();
   const railRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const dragState = useRef({
     isDown: false,
     startX: 0,
@@ -112,6 +115,7 @@ function EpisodeRailGallery({
     moved: false,
   });
   const [isDragging, setIsDragging] = useState(false);
+  const [activeCard, setActiveCard] = useState(0);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(episodes.length > 1);
 
@@ -253,113 +257,170 @@ function EpisodeRailGallery({
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
-        {episodes.map((ep) => {
+        {episodes.map((ep, idx) => {
           const epLabel = `EP. ${String(ep.episode_number).padStart(3, "0")}`;
           const durationLabel = formatDuration(ep.duration_seconds);
           const publishedLabel = formatDate(ep.published_at);
           const mediaSrc = ep.thumbnail_url || ep.guest?.photo_url;
 
           return (
-            <motion.article
-              key={ep.id}
-              style={prefersReducedMotion ? undefined : { skewX: smoothSkew }}
-              className="group snap-start shrink-0 w-[84vw] sm:w-[376px] lg:w-[412px] rounded-2xl bg-[#101010] border border-[#F5F0E8]/10 hover:border-[#F47735]/55 transition-colors overflow-hidden flex flex-col"
-            >
-              <div className="relative aspect-video w-full overflow-hidden bg-[#181818] border-b border-[#F5F0E8]/10">
+            <ViewTransition key={ep.id} name={`episode-card-${ep.slug}`}>
+              <motion.article
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                style={prefersReducedMotion ? undefined : { skewX: smoothSkew }}
+                className="group snap-start shrink-0 w-[84vw] sm:w-[376px] lg:w-[412px] rounded-2xl bg-[#101010] border border-[#F5F0E8]/10 hover:border-[#F47735]/55 transition-colors overflow-hidden flex flex-col"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-[#181818] border-b border-[#F5F0E8]/10">
+                  <Link
+                    href={`/episodes/${ep.slug}`}
+                    transitionTypes={["transition-to-detail"]}
+                    onClick={(e) => {
+                      if (dragState.current.moved) e.preventDefault();
+                    }}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="block w-full h-full"
+                  >
+                    {mediaSrc ? (
+                      <img
+                        src={mediaSrc}
+                        alt={ep.title}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center relative p-6">
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(244,119,53,0.14),transparent_70%)]" />
+                        <span className="font-mono-tech text-xs tracking-[0.26em] text-[#F47735]">
+                          ODOS // {epLabel}
+                        </span>
+                        <span className="mt-2 font-display text-2xl font-bold text-[#F5F0E8]/25">
+                          ONE DAY ONE STARTUP
+                        </span>
+                      </div>
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#101010]/85 via-transparent to-[#101010]/30 pointer-events-none"
+                    />
+                  </Link>
+
+                  <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
+                    <span className="rounded-full bg-[#101010]/85 border border-[#F5F0E8]/15 px-3 py-1 font-mono-tech text-[11px] tracking-wider text-[#F47735]">
+                      {epLabel}
+                    </span>
+                    {durationLabel && (
+                      <span className="rounded-full bg-[#101010]/85 border border-[#F5F0E8]/15 px-2.5 py-1 font-mono-tech text-[11px] text-[#F5F0E8]">
+                        {durationLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
+                    {ep.audio_url && (
+                      <button
+                        type="button"
+                        aria-label={`Play ${ep.title} in mini player`}
+                        onClick={() =>
+                          playEpisode({
+                            slug: ep.slug,
+                            title: ep.title,
+                            episodeNumber: ep.episode_number,
+                            audioUrl: ep.audio_url!,
+                            guestName: ep.guest?.full_name ?? null,
+                          })
+                        }
+                        className="w-11 h-11 rounded-full bg-[#F47735] hover:bg-[#FF9B62] text-[#101010] flex items-center justify-center transition-colors shadow-lg"
+                      >
+                        <Play className="w-4 h-4 ml-0.5" />
+                      </button>
+                    )}
+                    <LiquidBookmark id={ep.id} label={ep.title} />
+                  </div>
+                </div>
+
                 <Link
                   href={`/episodes/${ep.slug}`}
+                  transitionTypes={["transition-to-detail"]}
                   onClick={(e) => {
                     if (dragState.current.moved) e.preventDefault();
                   }}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="block w-full h-full"
+                  draggable={false}
+                  className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#F47735] focus-visible:outline-offset-[-2px]"
                 >
-                  {mediaSrc ? (
-                    <img
-                      src={mediaSrc}
-                      alt={ep.title}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center relative p-6">
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(244,119,53,0.14),transparent_70%)]" />
-                      <span className="font-mono-tech text-xs tracking-[0.26em] text-[#F47735]">
-                        ODOS // {epLabel}
-                      </span>
-                      <span className="mt-2 font-display text-2xl font-bold text-[#F5F0E8]/25">
-                        ONE DAY ONE STARTUP
-                      </span>
-                    </div>
-                  )}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#101010]/85 via-transparent to-[#101010]/30 pointer-events-none"
-                  />
-                </Link>
+                  <div className="space-y-2.5">
+                    {ep.guest && (
+                      <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A5A19A] truncate">
+                        {ep.guest.full_name}
+                        {ep.guest.startup_name
+                          ? ` · ${ep.guest.startup_name}`
+                          : ""}
+                      </p>
+                    )}
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F5F0E8] group-hover:text-[#FF9B62] transition-colors line-clamp-2">
+                      {ep.title}
+                    </h3>
+                    {ep.summary && (
+                      <p className="text-sm text-[#A5A19A] leading-relaxed line-clamp-2">
+                        {ep.summary}
+                      </p>
+                    )}
+                  </div>
 
-                <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
-                  <span className="rounded-full bg-[#101010]/85 border border-[#F5F0E8]/15 px-3 py-1 font-mono-tech text-[11px] tracking-wider text-[#F47735]">
-                    {epLabel}
-                  </span>
-                  {durationLabel && (
-                    <span className="rounded-full bg-[#101010]/85 border border-[#F5F0E8]/15 px-2.5 py-1 font-mono-tech text-[11px] text-[#F5F0E8]">
-                      {durationLabel}
+                  <div className="pt-3 border-t border-[#F5F0E8]/10 flex items-center justify-between gap-2 text-xs font-mono-tech">
+                    <span className="text-[#A5A19A]">
+                      {publishedLabel ??
+                        (ep.video_state === "released"
+                          ? "VIDEO RELEASED"
+                          : "AUDIO EDITION")}
                     </span>
-                  )}
-                </div>
-
-                <div className="absolute top-2.5 right-2.5 z-10">
-                  <LiquidBookmark id={ep.id} label={ep.title} />
-                </div>
-              </div>
-
-              <Link
-                href={`/episodes/${ep.slug}`}
-                onClick={(e) => {
-                  if (dragState.current.moved) e.preventDefault();
-                }}
-                draggable={false}
-                className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#F47735] focus-visible:outline-offset-[-2px]"
-              >
-                <div className="space-y-2.5">
-                  {ep.guest && (
-                    <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A5A19A] truncate">
-                      {ep.guest.full_name}
-                      {ep.guest.startup_name
-                        ? ` · ${ep.guest.startup_name}`
-                        : ""}
-                    </p>
-                  )}
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F5F0E8] group-hover:text-[#FF9B62] transition-colors line-clamp-2">
-                    {ep.title}
-                  </h3>
-                  {ep.summary && (
-                    <p className="text-sm text-[#A5A19A] leading-relaxed line-clamp-2">
-                      {ep.summary}
-                    </p>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-[#F5F0E8]/10 flex items-center justify-between gap-2 text-xs font-mono-tech">
-                  <span className="text-[#A5A19A]">
-                    {publishedLabel ??
-                      (ep.video_state === "released"
-                        ? "VIDEO RELEASED"
-                        : "AUDIO EDITION")}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#F47735] group-hover:text-[#FF9B62] transition-colors">
-                    Listen <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.article>
+                    <span className="inline-flex items-center gap-1.5 text-[#F47735] group-hover:text-[#FF9B62] transition-colors">
+                      Listen <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.article>
+            </ViewTransition>
           );
         })}
       </div>
+
+      {/* Cuesheet-inspired Episode Timeline Jump Bar */}
+      {episodes.length > 1 && (
+        <div
+          className="flex items-center gap-2 overflow-x-auto pt-2 no-scrollbar"
+          aria-label="Episode timeline"
+        >
+          {episodes.map((ep, idx) => {
+            const isActive = idx === activeCard;
+            return (
+              <button
+                key={ep.id}
+                type="button"
+                onClick={() => {
+                  setActiveCard(idx);
+                  cardRefs.current[idx]?.scrollIntoView({
+                    behavior: prefersReducedMotion ? "auto" : "smooth",
+                    inline: "start",
+                    block: "nearest",
+                  });
+                }}
+                className={`px-3 py-1.5 rounded-full font-mono-tech text-[11px] whitespace-nowrap border transition-colors min-h-[36px] ${
+                  isActive
+                    ? "bg-[#F47735] text-[#101010] border-transparent font-semibold"
+                    : "bg-[#181818] text-[#A5A19A] border-[#F5F0E8]/10 hover:text-[#F5F0E8]"
+                }`}
+              >
+                EP. {String(ep.episode_number).padStart(3, "0")}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

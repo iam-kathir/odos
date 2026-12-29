@@ -12,6 +12,7 @@ import { Navbar } from "@/components/Navbar";
 import { DiscussionRail } from "@/components/DiscussionRail";
 import { EpisodeRail } from "@/components/EpisodeRail";
 import { PinnedStoryStage } from "@/components/PinnedStoryStage";
+import { StudioPlate } from "@/components/StudioPlate";
 import {
   ODOS_SITE,
   WHAT_WE_LOOK_FOR,
@@ -120,17 +121,28 @@ export default async function HomePage() {
                 </div>
 
                 <div className="hero-reveal lg:col-span-4 lg:justify-self-end w-full max-w-xs">
-                  <div className="rounded-2xl odos-glass p-5 space-y-2.5">
+                  <div className="rounded-2xl odos-glass odos-glass-specular p-5 space-y-3">
                     <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#F47735]">
                       <span>{currentSeason ? `Season ${String(currentSeason.number).padStart(2, "0")}` : "Season 01"}</span>
-                      <span>CIT // EDC</span>
+                      <span className="inline-flex items-end gap-0.5 h-3" aria-hidden="true">
+                        <span className="w-0.5 h-1.5 bg-[#F47735] animate-pulse" />
+                        <span className="w-0.5 h-3 bg-[#F47735] animate-pulse" />
+                        <span className="w-0.5 h-2 bg-[#FF9B62] animate-pulse" />
+                        <span className="w-0.5 h-2.5 bg-[#F47735] animate-pulse" />
+                      </span>
                     </div>
                     <p className="text-sm font-medium text-[#F5F0E8] leading-snug">
                       {currentSeason?.interview_format || settings.interview_format_label}
                     </p>
-                    <p className="text-xs text-[#A5A19A]">
-                      Scroll to explore the series &amp; seven founder lenses.
-                    </p>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#F5F0E8]/10">
+                      <span className="text-xs text-[#A5A19A]">7 Founder Lenses</span>
+                      <Link
+                        href="#areas"
+                        className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F47735] hover:text-[#FF9B62]"
+                      >
+                        Explore →
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -167,16 +179,24 @@ export default async function HomePage() {
                 02
               </span>
               <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
-                <div className="beat-stagger lg:col-span-5 space-y-4">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B44510] font-semibold">
-                    02 // About the Show
-                  </p>
-                  <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
-                    Clarity{" "}
-                    <span className="font-serif-accent italic font-normal text-[#B44510]">
-                      over hype.
-                    </span>
-                  </h2>
+                <div className="beat-stagger lg:col-span-5 space-y-6">
+                  <div className="space-y-4">
+                    <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B44510] font-semibold">
+                      02 // About the Show
+                    </p>
+                    <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
+                      Clarity{" "}
+                      <span className="font-serif-accent italic font-normal text-[#B44510]">
+                        over hype.
+                      </span>
+                    </h2>
+                  </div>
+                  <StudioPlate
+                    variant="ivory"
+                    eyebrow="DIAGNOSTIC // 7 LENSES"
+                    headline="Sharp questions, zero theatre."
+                    meta="ONE-ON-ONE · GOOGLE MEET · CIT"
+                  />
                 </div>
                 <div className="beat-stagger lg:col-span-7 space-y-7 text-[#252525]/85 text-base sm:text-lg leading-relaxed">
                   <p className="text-[#101010] text-lg sm:text-xl font-medium">
@@ -218,26 +238,34 @@ export default async function HomePage() {
                 S01
               </span>
               <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
-                <div className="beat-stagger lg:col-span-5 space-y-4">
-                  <span className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
-                    <span className="w-2 h-2 rounded-full bg-[#F47735] animate-pulse" />
-                    03 // Ongoing Series
-                  </span>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold leading-[1.08]">
-                    {currentSeason
-                      ? `Season ${String(currentSeason.number).padStart(2, "0")} — ${currentSeason.title}`
-                      : "Season 01 — Open for CIT Founders"}
-                  </h2>
-                  {currentSeason?.tagline && (
-                    <p className="text-sm text-[#F5F0E8]/80 leading-relaxed">
-                      {currentSeason.tagline}
+                <div className="beat-stagger lg:col-span-5 space-y-6">
+                  <div className="space-y-4">
+                    <span className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                      <span className="w-2 h-2 rounded-full bg-[#F47735] animate-pulse" />
+                      03 // Ongoing Series
+                    </span>
+                    <h2 className="font-display text-3xl sm:text-5xl font-bold leading-[1.08]">
+                      {currentSeason
+                        ? `Season ${String(currentSeason.number).padStart(2, "0")} — ${currentSeason.title}`
+                        : "Season 01 — Open for CIT Founders"}
+                    </h2>
+                    {currentSeason?.tagline && (
+                      <p className="text-sm text-[#F5F0E8]/80 leading-relaxed">
+                        {currentSeason.tagline}
+                      </p>
+                    )}
+                    <p className="text-sm font-mono-tech text-[#A5A19A]">
+                      Format:{" "}
+                      {currentSeason?.interview_format ||
+                        settings.interview_format_label}
                     </p>
-                  )}
-                  <p className="text-sm font-mono-tech text-[#A5A19A]">
-                    Format:{" "}
-                    {currentSeason?.interview_format ||
-                      settings.interview_format_label}
-                  </p>
+                  </div>
+                  <StudioPlate
+                    variant="obsidian"
+                    eyebrow="SEASON 01 // FORMAT"
+                    headline="Every idea stress-tested."
+                    meta="RECORDED · ARTICLE + AUDIO EDITION"
+                  />
                 </div>
                 <div className="lg:col-span-7 divide-y divide-[#F5F0E8]/12 border-y border-[#F5F0E8]/12">
                   {WHAT_YOU_GAIN.map((gain, i) => (
