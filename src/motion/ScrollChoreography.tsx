@@ -15,21 +15,20 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Masked kinetic hero reveal on load
         gsap.from(".hero-reveal", {
-          y: 42,
+          y: 44,
           opacity: 0,
           duration: 0.9,
-          stagger: 0.09,
+          stagger: 0.08,
           ease: "power4.out",
           clearProps: "transform",
         });
 
-        // Hero 3D sculpture parallax depth shift on scroll
+        // Continuous Hero 3D microphone stage scroll parallax
         gsap.to(".hero-parallax-stage", {
-          yPercent: 14,
-          scale: 0.9,
-          opacity: 0.4,
+          yPercent: 18,
+          scale: 0.92,
+          opacity: 0.35,
           ease: "none",
           scrollTrigger: {
             trigger: ".hero-section",
@@ -39,20 +38,32 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
           },
         });
 
-        // Scrubbed large watermark beat numbers gliding horizontally
+        // Scrubbed horizontal editorial marquee
+        gsap.to(".odos-marquee-track", {
+          xPercent: -25,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".odos-marquee-band",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.4,
+          },
+        });
+
+        // Scrubbed watermark numbers
         gsap.utils.toArray<HTMLElement>(".beat-watermark").forEach((el) => {
           gsap.fromTo(
             el,
-            { xPercent: -6, opacity: 0.03 },
+            { xPercent: -8, opacity: 0.04 },
             {
               xPercent: 8,
-              opacity: 0.08,
+              opacity: 0.12,
               ease: "none",
               scrollTrigger: {
                 trigger: el.closest("section") ?? el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.8,
+                scrub: 0.7,
               },
             }
           );
@@ -70,8 +81,8 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
               scrollTrigger: {
                 trigger: "#how",
                 start: "top 75%",
-                end: "center 45%",
-                scrub: 0.6,
+                end: "center 40%",
+                scrub: 0.5,
               },
             }
           );
@@ -82,7 +93,7 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
           const targets = section.querySelectorAll(".beat-stagger");
           if (!targets.length) return;
           gsap.from(targets, {
-            y: 30,
+            y: 32,
             opacity: 0,
             duration: 0.72,
             stagger: 0.08,

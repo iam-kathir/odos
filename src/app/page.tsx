@@ -52,12 +52,12 @@ export default async function HomePage() {
 
         <ScrollChoreography>
           <main>
-            {/* Beat 1: Cinematic Hero */}
+            {/* Beat 1: Full-Bleed Architectural Hero + 3D Studio Microphone */}
             <section
               data-beat="01"
-              className="hero-section relative min-h-[94vh] pt-28 pb-16 px-5 sm:px-8 flex items-center overflow-hidden border-b border-[#F5F0E8]/10"
+              className="hero-section relative min-h-[94vh] pt-24 pb-0 flex flex-col justify-between overflow-hidden border-b border-[#F5F0E8]/10"
             >
-              <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-1">
                 <div className="lg:col-span-7 space-y-7 z-10">
                   <div className="hero-reveal inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[#F47735]/35 bg-[#F47735]/10">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F47735] animate-pulse" />
@@ -66,7 +66,7 @@ export default async function HomePage() {
                     </span>
                   </div>
 
-                  <h1 className="hero-reveal font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-bold tracking-[-0.03em] leading-[1.03]">
+                  <h1 className="hero-reveal font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.03em] leading-[1.03]">
                     One Day,{" "}
                     <span className="block sm:inline font-serif-accent italic font-normal text-[#F47735] tracking-[-0.01em] text-[1.08em]">
                       One Startup.
@@ -93,38 +93,56 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <div className="hero-parallax-stage lg:col-span-5 h-[360px] sm:h-[430px] lg:h-[500px]">
+                <div className="hero-parallax-stage lg:col-span-5 h-[390px] sm:h-[460px] lg:h-[540px]">
                   <Hero3DWrapper />
+                </div>
+              </div>
+
+              {/* Scroll-Scrubbed Kinetic Editorial Ticker */}
+              <div className="odos-marquee-band border-t border-[#F5F0E8]/10 bg-[#141414]/90 py-3.5 overflow-hidden">
+                <div className="odos-marquee-track flex items-center gap-10 whitespace-nowrap font-mono-tech text-xs uppercase tracking-[0.26em] text-[#A5A19A]">
+                  {[0, 1, 2, 3].map((i) => (
+                    <span key={i} className="inline-flex items-center gap-10">
+                      <span>ONE DAY ONE STARTUP</span>
+                      <span className="text-[#F47735]">●</span>
+                      <span>EDC · COIMBATORE INSTITUTE OF TECHNOLOGY</span>
+                      <span className="text-[#F47735]">●</span>
+                      <span>ONLINE GOOGLE MEET INTERVIEWS</span>
+                      <span className="text-[#F47735]">●</span>
+                      <span>EVERY IDEA HAS A STORY</span>
+                      <span className="text-[#F47735]">●</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </section>
 
-            {/* Beat 2: About ODOS */}
+            {/* Beat 2: Full-Bleed Warm Ivory Contrast Chapter (About ODOS) */}
             <section
               id="about"
               data-beat="02"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 bg-[#F5F0E8] text-[#101010]"
             >
               <span
                 aria-hidden="true"
-                className="beat-watermark pointer-events-none select-none absolute -top-6 right-6 font-display text-[8rem] sm:text-[13rem] font-bold leading-none text-[#F5F0E8]"
+                className="beat-watermark pointer-events-none select-none absolute -top-6 right-6 font-display text-[8rem] sm:text-[14rem] font-bold leading-none text-[#101010]"
               >
                 02
               </span>
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
-                <div className="beat-stagger lg:col-span-5 space-y-3">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+                <div className="beat-stagger lg:col-span-5 space-y-4">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#D85A17] font-medium">
                     02 // About the Show
                   </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08]">
+                  <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
                     Clarity{" "}
-                    <span className="font-serif-accent italic font-normal text-[#FF9B62]">
+                    <span className="font-serif-accent italic font-normal text-[#D85A17]">
                       over hype.
                     </span>
                   </h2>
                 </div>
-                <div className="beat-stagger lg:col-span-7 space-y-6 text-[#A5A19A] text-base sm:text-lg leading-relaxed">
-                  <p className="text-[#F5F0E8]">
+                <div className="beat-stagger lg:col-span-7 space-y-7 text-[#252525]/85 text-base sm:text-lg leading-relaxed">
+                  <p className="text-[#101010] text-lg sm:text-xl font-medium">
                     One Day One Startup is a student entrepreneurship interview series
                     organized by the {ODOS_SITE.organisation} of{" "}
                     {ODOS_SITE.institution}.
@@ -135,13 +153,15 @@ export default async function HomePage() {
                     judge or simply promote your idea—every interview is built so you
                     leave thinking more clearly about what you are building.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                    {WHAT_WE_LOOK_FOR.map((item) => (
-                      <div
-                        key={item}
-                        className="beat-stagger rounded-xl bg-[#181818]/90 border border-[#F5F0E8]/10 hover:border-[#F47735]/40 transition-colors p-5 text-sm text-[#F5F0E8]"
-                      >
-                        {item}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#101010]/15">
+                    {WHAT_WE_LOOK_FOR.map((item, idx) => (
+                      <div key={item} className="beat-stagger space-y-2 pt-2">
+                        <span className="font-mono-tech text-xs text-[#D85A17] font-medium">
+                          0{idx + 1}
+                        </span>
+                        <p className="text-sm font-medium text-[#101010] leading-relaxed">
+                          {item}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -149,24 +169,24 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* Beat 3: Current Ongoing Series */}
+            {/* Beat 3: Current Ongoing Series (Dark Obsidian Editorial List) */}
             <section
               data-beat="03"
-              className="beat-section relative overflow-hidden py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#161514]/85"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
             >
               <span
                 aria-hidden="true"
-                className="beat-watermark pointer-events-none select-none absolute -bottom-10 left-4 font-display text-[8rem] sm:text-[13rem] font-bold leading-none text-[#F47735]"
+                className="beat-watermark pointer-events-none select-none absolute -bottom-10 left-4 font-display text-[8rem] sm:text-[14rem] font-bold leading-none text-[#F47735]"
               >
                 S01
               </span>
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
                 <div className="beat-stagger lg:col-span-5 space-y-4">
                   <span className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
                     <span className="w-2 h-2 rounded-full bg-[#F47735] animate-pulse" />
                     03 // Ongoing Series
                   </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.12]">
+                  <h2 className="font-display text-3xl sm:text-5xl font-bold leading-[1.08]">
                     {currentSeason
                       ? `Season ${String(currentSeason.number).padStart(2, "0")} — ${currentSeason.title}`
                       : "Season 01 — Open for CIT Founders"}
@@ -182,16 +202,16 @@ export default async function HomePage() {
                       settings.interview_format_label}
                   </p>
                 </div>
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="lg:col-span-7 divide-y divide-[#F5F0E8]/12 border-y border-[#F5F0E8]/12">
                   {WHAT_YOU_GAIN.map((gain, i) => (
                     <div
                       key={gain}
-                      className="beat-stagger rounded-xl bg-[#101010]/90 border border-[#F5F0E8]/10 hover:border-[#F47735]/40 transition-colors p-5 space-y-2"
+                      className="beat-stagger py-5 flex items-start gap-5 group"
                     >
-                      <span className="font-mono-tech text-xs text-[#F47735]">
+                      <span className="font-mono-tech text-xs text-[#F47735] pt-1 shrink-0">
                         0{i + 1}
                       </span>
-                      <p className="text-sm text-[#F5F0E8]/90 leading-relaxed">
+                      <p className="text-base text-[#F5F0E8]/90 group-hover:text-[#FF9B62] transition-colors leading-relaxed">
                         {gain}
                       </p>
                     </div>
@@ -204,7 +224,7 @@ export default async function HomePage() {
             <section
               id="areas"
               data-beat="04"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#151515]/90"
             >
               <div className="max-w-7xl mx-auto space-y-10 relative z-10">
                 <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -230,41 +250,40 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* Beat 5: How Participation Works */}
+            {/* Beat 5: Full-Bleed Signature Orange Chapter (How Participation Works) */}
             <section
               id="how"
               data-beat="05"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#161514]/85"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 bg-[#F47735] text-[#101010]"
             >
               <div className="max-w-7xl mx-auto space-y-12 relative z-10">
                 <div className="beat-stagger space-y-4">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#101010]/75 font-semibold">
                     05 // How It Works
                   </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08]">
+                  <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
                     From idea to{" "}
-                    <span className="font-serif-accent italic font-normal text-[#FF9B62]">
+                    <span className="font-serif-accent italic font-normal">
                       published story.
                     </span>
                   </h2>
-                  {/* Scroll-scrubbed orange hairline track */}
-                  <div className="h-[2px] w-full bg-[#F5F0E8]/10 overflow-hidden rounded-full">
-                    <div className="steps-progress-line h-full w-full bg-[#F47735] origin-left" />
+                  <div className="h-[2px] w-full bg-[#101010]/20 overflow-hidden rounded-full">
+                    <div className="steps-progress-line h-full w-full bg-[#101010] origin-left" />
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#101010]/20 border-y border-[#101010]/20">
                   {PARTICIPATION_STEPS.map((item) => (
                     <div
                       key={item.step}
-                      className="beat-stagger rounded-2xl bg-[#101010]/90 border border-[#F5F0E8]/10 hover:border-[#F47735]/45 transition-colors p-6 space-y-4"
+                      className="beat-stagger py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-4"
                     >
-                      <span className="font-mono-tech text-xs text-[#F47735]">
+                      <span className="font-mono-tech text-xs font-semibold text-[#101010]/75">
                         STEP // {item.step}
                       </span>
-                      <h3 className="font-display text-2xl font-bold">
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-[#A5A19A] leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#101010]/85 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -276,24 +295,24 @@ export default async function HomePage() {
             {/* Beat 6: Become a Guest */}
             <section
               data-beat="06"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
             >
-              <div className="beat-stagger max-w-7xl mx-auto rounded-3xl bg-[#252525]/90 border border-[#F47735]/35 p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="beat-stagger max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-6 border-b border-[#F5F0E8]/10">
                 <div className="space-y-4 max-w-2xl">
                   <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
                     06 // Become a Guest
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold">
+                  <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.02em]">
                     Who can apply?
                   </h2>
-                  <p className="text-base sm:text-lg text-[#F5F0E8]">
+                  <p className="text-lg sm:text-xl text-[#F5F0E8]">
                     {ODOS_SITE.eligibility}
                   </p>
                   <p className="text-xs sm:text-sm text-[#A5A19A]">
                     {ODOS_SITE.recordingNotice}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <MagneticButton
                     href="/register"
                     className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#F47735] hover:bg-[#FF9B62] text-[#101010] font-semibold text-sm tracking-wide transition-colors min-h-[52px]"
@@ -311,7 +330,7 @@ export default async function HomePage() {
             {/* Beat 7: Rules and Regulations (FAQ Accordion) */}
             <section
               data-beat="07"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#141414]/90"
             >
               <div className="beat-stagger max-w-4xl mx-auto space-y-8">
                 <div className="space-y-3">
@@ -338,7 +357,7 @@ export default async function HomePage() {
             {/* Beat 8: Released Episodes */}
             <section
               data-beat="08"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#161514]/85"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
             >
               <div className="max-w-7xl mx-auto space-y-8">
                 <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -346,7 +365,7 @@ export default async function HomePage() {
                     <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
                       08 // Released Episodes
                     </p>
-                    <h2 className="font-display text-3xl sm:text-4xl font-bold">
+                    <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em]">
                       {episodes.length > 0
                         ? "Latest conversations."
                         : "First interviews are in production."}
@@ -369,7 +388,7 @@ export default async function HomePage() {
             {/* Beat 9: Blogs & Startup Stories */}
             <section
               data-beat="09"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#151515]/90"
             >
               <div className="max-w-7xl mx-auto space-y-8">
                 <div className="beat-stagger space-y-3">
@@ -384,12 +403,12 @@ export default async function HomePage() {
                 </div>
 
                 {stories.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {stories.map((story) => (
                       <Link
                         key={story.id}
                         href={`/stories/${story.slug}`}
-                        className="beat-stagger group rounded-2xl bg-[#181818]/90 border border-[#F5F0E8]/10 hover:border-[#F47735]/60 p-6 space-y-3 transition-colors"
+                        className="beat-stagger group border-t border-[#F5F0E8]/15 hover:border-[#F47735] pt-5 space-y-3 transition-colors"
                       >
                         <div className="flex items-center justify-between font-mono-tech text-xs text-[#F47735]">
                           <span>{story.reading_minutes ?? 4} MIN READ</span>
@@ -422,7 +441,7 @@ export default async function HomePage() {
             {/* Beat 10: Social Media Presence */}
             <section
               data-beat="10"
-              className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#161514]/85"
+              className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
             >
               <div className="beat-stagger max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -460,11 +479,11 @@ export default async function HomePage() {
           </main>
         </ScrollChoreography>
 
-        {/* Beat 11: Cinematic Closing & Footer */}
-        <footer data-beat="11" className="py-24 px-5 sm:px-8 bg-[#101010]/95">
+        {/* Beat 11: Monumental Closing & Footer */}
+        <footer data-beat="11" className="py-24 px-5 sm:px-8 bg-[#101010]">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8">
             <div className="space-y-3">
-              <p className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em]">
+              <p className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em]">
                 Every idea has{" "}
                 <span className="font-serif-accent italic font-normal text-[#F47735]">
                   a story.
