@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ParticipationStep } from "@/data/odos";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
   useGSAP(
@@ -20,7 +22,7 @@ export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          ScrollTrigger.create({
+          triggerRef.current = ScrollTrigger.create({
             trigger: stageRef.current,
             start: "top top",
             end: `+=${steps.length * 420}`,
@@ -40,10 +42,23 @@ export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
         }
       );
 
-      return () => mm.revert();
+      return () => {
+        triggerRef.current = null;
+        mm.revert();
+      };
     },
     { scope: stageRef, dependencies: [steps.length] }
   );
+
+  const handleSelectStep = (idx: number) => {
+    setActiveIdx(idx);
+    const st = triggerRef.current;
+    if (st && st.end > st.start) {
+      const targetProgress = (idx + 0.15) / steps.length;
+      const targetY = st.start + (st.end - st.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  };
 
   const current = steps[activeIdx] ?? steps[0];
 
@@ -76,7 +91,6 @@ export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
           </div>
         </div>
 
-        {/* Scrubbed Chapter Progress Hairline */}
         <div className="h-[3px] w-full bg-[#101010]/20 overflow-hidden rounded-full">
           <div
             ref={progressRef}
@@ -94,11 +108,11 @@ export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
                 <button
                   key={item.step}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => handleSelectStep(idx)}
                   className={`w-full text-left pl-6 py-4 transition-all border-l-2 -ml-[2px] ${
                     isCurrent
                       ? "border-[#101010] text-[#101010] opacity-100"
-                      : "border-transparent text-[#101010]/50 hover:text-[#101010]/85"
+                      : "border-transparent text-[#101010]/55 hover:text-[#101010]/90"
                   }`}
                 >
                   <span className="font-mono-tech text-xs block mb-1">
@@ -112,21 +126,32 @@ export function PinnedStoryStage({ steps }: { steps: ParticipationStep[] }) {
             })}
           </div>
 
-          <div className="col-span-7 rounded-3xl bg-[#101010] text-[#F5F0E8] p-12 space-y-6 min-h-[290px] flex flex-col justify-between shadow-2xl">
-            <div className="flex items-center justify-between">
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
-                Chapter {current.step}
-              </span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F47735]" />
-            </div>
-            <div className="space-y-4">
-              <h3 className="font-display text-4xl font-bold tracking-tight">
-                {current.title}
-              </h3>
-              <p className="text-lg text-[#A5A19A] leading-relaxed">
-                {current.description}
-              </p>
-            </div>
+          <div className="col-span-7 rounded-3xl bg-[#101010] text-[#F5F0E8] p-12 min-h-[290px] flex flex-col justify-between shadow-2xl overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={current.step}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-8 flex-1 flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                    Chapter {current.step}
+                  </span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F47735]" />
+                </div>
+                <div className="space-y-4">
+                  <h3 className="font-display text-4xl font-bold tracking-tight">
+                    {current.title}
+                  </h3>
+                  <p className="text-lg text-[#A5A19A] leading-relaxed">
+                    {current.description}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 

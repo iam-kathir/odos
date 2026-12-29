@@ -135,7 +135,7 @@ export default async function HomePage() {
                       {currentSeason?.interview_format || settings.interview_format_label}
                     </p>
                     <div className="flex items-center justify-between pt-1 border-t border-[#F5F0E8]/10">
-                      <span className="text-xs text-[#A5A19A]">7 Founder Lenses</span>
+                      <span className="text-xs text-[#A5A19A]">CIT Campus Series</span>
                       <Link
                         href="#areas"
                         className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F47735] hover:text-[#FF9B62]"
@@ -193,7 +193,7 @@ export default async function HomePage() {
                   </div>
                   <StudioPlate
                     variant="ivory"
-                    eyebrow="DIAGNOSTIC // 7 LENSES"
+                    eyebrow="SERIES ETHOS"
                     headline="Sharp questions, zero theatre."
                     meta="ONE-ON-ONE · GOOGLE MEET · CIT"
                   />
@@ -226,7 +226,7 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* Beat 3: Current Ongoing Series (Dark Obsidian Editorial List) */}
+            {/* Beat 3: Current Ongoing Series (Horizontal Header + Editorial Grid) */}
             <section
               data-beat="03"
               className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
@@ -237,9 +237,9 @@ export default async function HomePage() {
               >
                 S01
               </span>
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
-                <div className="beat-stagger lg:col-span-5 space-y-6">
-                  <div className="space-y-4">
+              <div className="max-w-7xl mx-auto space-y-12 relative z-10">
+                <div className="beat-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#F5F0E8]/12 pb-8">
+                  <div className="space-y-3 max-w-2xl">
                     <span className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
                       <span className="w-2 h-2 rounded-full bg-[#F47735] animate-pulse" />
                       03 // Ongoing Series
@@ -254,29 +254,24 @@ export default async function HomePage() {
                         {currentSeason.tagline}
                       </p>
                     )}
-                    <p className="text-sm font-mono-tech text-[#A5A19A]">
-                      Format:{" "}
-                      {currentSeason?.interview_format ||
-                        settings.interview_format_label}
-                    </p>
                   </div>
-                  <StudioPlate
-                    variant="obsidian"
-                    eyebrow="SEASON 01 // FORMAT"
-                    headline="Every idea stress-tested."
-                    meta="RECORDED · ARTICLE + AUDIO EDITION"
-                  />
+                  <p className="text-xs sm:text-sm font-mono-tech text-[#A5A19A] shrink-0">
+                    Format:{" "}
+                    {currentSeason?.interview_format ||
+                      settings.interview_format_label}
+                  </p>
                 </div>
-                <div className="lg:col-span-7 divide-y divide-[#F5F0E8]/12 border-y border-[#F5F0E8]/12">
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {WHAT_YOU_GAIN.map((gain, i) => (
                     <div
                       key={gain}
-                      className="beat-stagger py-5 flex items-start gap-5 group"
+                      className="beat-stagger rounded-2xl odos-glass p-6 space-y-3"
                     >
-                      <span className="font-mono-tech text-xs text-[#F47735] pt-1 shrink-0">
+                      <span className="font-mono-tech text-xs text-[#F47735]">
                         0{i + 1}
                       </span>
-                      <p className="text-base text-[#F5F0E8]/90 group-hover:text-[#FF9B62] transition-colors leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#F5F0E8]/90 leading-relaxed">
                         {gain}
                       </p>
                     </div>
@@ -298,15 +293,11 @@ export default async function HomePage() {
                       04 // Areas Explored
                     </p>
                     <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08]">
-                      Seven lenses on{" "}
-                      <span className="font-serif-accent italic font-normal text-[#F47735]">
-                        early building.
-                      </span>
+                      Seven lenses on early building.
                     </h2>
                   </div>
                   <p className="text-sm text-[#A5A19A] max-w-sm">
-                    These are conversation areas, not a rigid script. Swipe or select a
-                    tab to inspect each lens.
+                    Conversation territories our hosts explore around your idea—not a rigid script.
                   </p>
                 </div>
                 <div className="beat-stagger">
@@ -412,23 +403,21 @@ export default async function HomePage() {
             )}
 
             {/* Beat 9: Blogs & Startup Stories */}
-            <section
-              data-beat="09"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
-            >
-              <div className="max-w-7xl mx-auto space-y-8">
-                <div className="beat-stagger space-y-3">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
-                    09 // Startup Stories
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold">
-                    {stories.length > 0
-                      ? "Written dispatches from CIT founders."
-                      : "Written dispatches coming soon."}
-                  </h2>
-                </div>
+            {stories.length > 0 && (
+              <section
+                data-beat="09"
+                className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
+              >
+                <div className="max-w-7xl mx-auto space-y-8">
+                  <div className="beat-stagger space-y-3">
+                    <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                      09 // Startup Stories
+                    </p>
+                    <h2 className="font-display text-3xl sm:text-4xl font-bold">
+                      Written dispatches from CIT founders.
+                    </h2>
+                  </div>
 
-                {stories.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {stories.map((story) => (
                       <Link
@@ -451,37 +440,26 @@ export default async function HomePage() {
                       </Link>
                     ))}
                   </div>
-                ) : (
-                  <p className="beat-stagger text-sm text-[#A5A19A] max-w-xl">
-                    Every featured interview can be paired with an editorial startup story
-                    under{" "}
-                    <code className="font-mono-tech text-[#F5F0E8]">
-                      /stories/[slug]
-                    </code>
-                    .
-                  </p>
-                )}
-              </div>
-            </section>
-
-            {/* Beat 10: Social Media Presence */}
-            <section
-              data-beat="10"
-              className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
-            >
-              <div className="beat-stagger max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
-                    10 // Channels
-                  </p>
-                  <p className="text-sm text-[#A5A19A] mt-1">
-                    {socialChannels.length > 0
-                      ? "Follow ODOS across our official channels."
-                      : "Official YouTube, Instagram, and LinkedIn links will appear once configured in Website Settings."}
-                  </p>
                 </div>
+              </section>
+            )}
 
-                {socialChannels.length > 0 ? (
+            {/* Beat 10: Social Media Presence (only shown when channels are configured) */}
+            {socialChannels.length > 0 && (
+              <section
+                data-beat="10"
+                className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
+              >
+                <div className="beat-stagger max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                      10 // Channels
+                    </p>
+                    <p className="text-sm text-[#A5A19A] mt-1">
+                      Follow ODOS across our official channels.
+                    </p>
+                  </div>
+
                   <div className="flex flex-wrap items-center gap-3">
                     {socialChannels.map((ch) => (
                       <a
@@ -495,13 +473,9 @@ export default async function HomePage() {
                       </a>
                     ))}
                   </div>
-                ) : (
-                  <span className="font-mono-tech text-xs text-[#A5A19A]">
-                    SOCIAL LINKS // PENDING CONFIG
-                  </span>
-                )}
-              </div>
-            </section>
+                </div>
+              </section>
+            )}
           </main>
         </ScrollChoreography>
 
@@ -526,9 +500,6 @@ export default async function HomePage() {
               </Link>
               <Link href="/episodes" className="hover:text-[#F47735]">
                 /EPISODES
-              </Link>
-              <Link href="/admin" prefetch={false} className="hover:text-[#F47735]">
-                /ADMIN
               </Link>
             </div>
           </div>

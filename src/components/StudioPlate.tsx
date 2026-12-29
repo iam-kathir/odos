@@ -21,7 +21,7 @@ export function StudioPlate({
     <div
       className={`relative aspect-[4/3] w-full rounded-2xl overflow-hidden border p-6 sm:p-8 flex flex-col justify-between ${
         isIvory
-          ? "bg-[#101010] text-[#F5F0E8] border-[#101010]/15 shadow-xl"
+          ? "bg-[#EAE3D5] text-[#101010] border-[#101010]/15 shadow-sm"
           : "odos-glass odos-glass-specular text-[#F5F0E8]"
       }`}
     >
@@ -36,7 +36,7 @@ export function StudioPlate({
           cy="70"
           r="95"
           fill="none"
-          stroke="#F47735"
+          stroke={isIvory ? "#B44510" : "#F47735"}
           strokeWidth="1"
           strokeDasharray="4 6"
         />
@@ -45,7 +45,7 @@ export function StudioPlate({
           cy="70"
           r="150"
           fill="none"
-          stroke="rgba(245,240,232,0.22)"
+          stroke={isIvory ? "rgba(16,16,16,0.18)" : "rgba(245,240,232,0.22)"}
           strokeWidth="1"
         />
         <line
@@ -53,23 +53,35 @@ export function StudioPlate({
           y1="250"
           x2="376"
           y2="250"
-          stroke="rgba(245,240,232,0.16)"
+          stroke={isIvory ? "rgba(16,16,16,0.14)" : "rgba(245,240,232,0.16)"}
           strokeWidth="1"
         />
       </svg>
 
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F47735]">
+        <span
+          className={`font-mono-tech text-[11px] uppercase tracking-[0.22em] font-semibold ${
+            isIvory ? "text-[#B44510]" : "text-[#F47735]"
+          }`}
+        >
           {eyebrow}
         </span>
-        <span className="w-2 h-2 rounded-full bg-[#F47735]" />
+        <span
+          className={`w-2 h-2 rounded-full ${
+            isIvory ? "bg-[#B44510]" : "bg-[#F47735]"
+          }`}
+        />
       </div>
 
       <div className="relative z-10 space-y-2 max-w-xs">
         <p className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight">
           {headline}
         </p>
-        <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#A5A19A]">
+        <p
+          className={`font-mono-tech text-[11px] uppercase tracking-widest ${
+            isIvory ? "text-[#252525]/75" : "text-[#A5A19A]"
+          }`}
+        >
           {meta}
         </p>
       </div>

@@ -5,6 +5,12 @@ import { Pause, Play, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useGlobalAudio } from "@/context/GlobalAudioContext";
 
+const MINI_WAVE = [
+  0.35, 0.72, 0.5, 0.9, 0.62, 0.42, 0.85, 0.55, 0.95, 0.48, 0.76, 0.52,
+  0.88, 0.4, 0.68, 0.92, 0.5, 0.78, 0.44, 0.82, 0.6, 0.36, 0.74, 0.56,
+  0.46, 0.84, 0.66, 0.38, 0.7, 0.52,
+];
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
   const mins = Math.floor(seconds / 60);
@@ -24,6 +30,8 @@ export function GlobalMiniPlayer() {
     cycleRate,
     dismiss,
   } = useGlobalAudio();
+
+  const progress = duration > 0 ? currentTime / duration : 0;
 
   return (
     <AnimatePresence>
@@ -92,16 +100,58 @@ export function GlobalMiniPlayer() {
             </div>
           </div>
 
-          <input
-            type="range"
-            min={0}
-            max={duration || 100}
-            value={currentTime}
-            disabled={duration <= 0}
+          {/* Interactive animated SVG waveform seek bar */}
+          <div
+            role="slider"
+            tabIndex={duration > 0 ? 0 : -1}
             aria-label="Seek persistent audio position"
-            onChange={(e) => seek(Number(e.target.value))}
-            className="mt-2 w-full h-1 accent-[#F47735] cursor-pointer"
-          />
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration)}
+            aria-valuenow={Math.round(currentTime)}
+            onClick={(e) => {
+              if (duration <= 0) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+              seek(pct * duration);
+            }}
+            onKeyDown={(e) => {
+              if (duration <= 0) return;
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                seek(Math.min(duration, currentTime + 5));
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                seek(Math.max(0, currentTime - 5));
+              }
+            }}
+            className="mt-2.5 flex items-center gap-1 h-5 cursor-pointer select-none"
+          >
+            {MINI_WAVE.map((amp, i) => {
+              const barPct = i / MINI_WAVE.length;
+              const active = barPct <= progress;
+              return (
+                <motion.span
+                  key={i}
+                  animate={{
+                    scaleY: isPlaying ? [amp * 0.55, amp, amp * 0.7] : amp * 0.65,
+                  }}
+                  transition={
+                    isPlaying
+                      ? {
+                          duration: 0.85,
+                          repeat: Infinity,
+                          repeatType: "mirror",
+                          delay: i * 0.035,
+                        }
+                      : { duration: 0.2 }
+                  }
+                  className={`flex-1 h-full rounded-full origin-center ${
+                    active ? "bg-[#F47735]" : "bg-[#F5F0E8]/20"
+                  }`}
+                />
+              );
+            })}
+          </div>
         </motion.aside>
       )}
     </AnimatePresence>

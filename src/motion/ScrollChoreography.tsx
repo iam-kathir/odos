@@ -24,20 +24,6 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
           clearProps: "transform",
         });
 
-        // Continuous Hero 3D microphone stage scroll parallax
-        gsap.to(".hero-parallax-stage", {
-          yPercent: 18,
-          scale: 0.92,
-          opacity: 0.35,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".hero-section",
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        });
-
         // Scrubbed horizontal editorial marquee
         gsap.to(".odos-marquee-track", {
           xPercent: -25,
@@ -68,25 +54,6 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
             }
           );
         });
-
-        // Scrubbed How-It-Works step progress line
-        const stepLine = document.querySelector(".steps-progress-line");
-        if (stepLine) {
-          gsap.fromTo(
-            stepLine,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#how",
-                start: "top 75%",
-                end: "center 40%",
-                scrub: 0.5,
-              },
-            }
-          );
-        }
 
         // Staggered rhythmic cascades per beat
         gsap.utils.toArray<HTMLElement>(".beat-section").forEach((section) => {
