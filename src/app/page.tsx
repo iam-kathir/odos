@@ -55,28 +55,28 @@ export default async function HomePage() {
 
         <ScrollChoreography>
           <main>
-            {/* Beat 1: Full-Bleed Architectural Hero + 3D Studio Microphone */}
+            {/* Beat 1: Full-Bleed Architectural Hero over Scroll-Scrubbed Video */}
             <section
               data-beat="01"
-              className="hero-section relative min-h-[94vh] pt-24 pb-0 flex flex-col justify-between overflow-hidden border-b border-[#F5F0E8]/10"
+              className="hero-section relative min-h-[94vh] pt-24 pb-0 flex flex-col justify-between overflow-hidden border-b border-[#F5F0E8]/10 bg-transparent"
             >
-              <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-1">
-                <div className="lg:col-span-7 space-y-7 z-10">
-                  <div className="hero-reveal inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[#F47735]/35 bg-[#F47735]/10">
+              <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 pt-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end flex-1">
+                <div className="lg:col-span-8 space-y-7 z-10">
+                  <div className="hero-reveal inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full odos-glass border-[#F47735]/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F47735] animate-pulse" />
                     <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#FF9B62]">
                       {ODOS_SITE.organisation} · CIT
                     </span>
                   </div>
 
-                  <h1 className="hero-reveal font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.03em] leading-[1.03]">
+                  <h1 className="hero-reveal font-display text-5xl sm:text-7xl lg:text-[6rem] font-bold tracking-[-0.03em] leading-[1.02]">
                     One Day,{" "}
                     <span className="block sm:inline font-serif-accent italic font-normal text-[#F47735] tracking-[-0.01em] text-[1.08em]">
                       One Startup.
                     </span>
                   </h1>
 
-                  <p className="hero-reveal text-base sm:text-xl text-[#A5A19A] max-w-xl leading-relaxed">
+                  <p className="hero-reveal text-base sm:text-xl text-[#F5F0E8]/85 max-w-xl leading-relaxed">
                     {ODOS_SITE.heroSubtitle}
                   </p>
 
@@ -89,15 +89,26 @@ export default async function HomePage() {
                     </MagneticButton>
                     <Link
                       href="#how"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F0E8]/20 hover:border-[#F47735] text-sm text-[#F5F0E8] transition-colors min-h-[48px]"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full odos-glass hover:border-[#F47735] text-sm text-[#F5F0E8] transition-colors min-h-[48px]"
                     >
                       See How It Works
                     </Link>
                   </div>
                 </div>
 
-                <div className="hero-parallax-stage lg:col-span-5 h-[390px] sm:h-[460px] lg:h-[540px]">
-                  <Hero3DWrapper />
+                <div className="hero-reveal lg:col-span-4 lg:justify-self-end w-full max-w-xs">
+                  <div className="rounded-2xl odos-glass p-5 space-y-2.5">
+                    <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#F47735]">
+                      <span>{currentSeason ? `Season ${String(currentSeason.number).padStart(2, "0")}` : "Season 01"}</span>
+                      <span>CIT // EDC</span>
+                    </div>
+                    <p className="text-sm font-medium text-[#F5F0E8] leading-snug">
+                      {currentSeason?.interview_format || settings.interview_format_label}
+                    </p>
+                    <p className="text-xs text-[#A5A19A]">
+                      Scroll to explore the series &amp; seven founder lenses.
+                    </p>
+                  </div>
                 </div>
               </div>
 

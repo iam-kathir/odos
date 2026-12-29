@@ -87,7 +87,7 @@ export function ScrollVideoBackdrop({
     <div
       aria-hidden="true"
       className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ${
-        ready ? "opacity-75" : "opacity-0"
+        ready ? "opacity-85" : "opacity-0"
       }`}
     >
       <video
@@ -99,7 +99,7 @@ export function ScrollVideoBackdrop({
         className="w-full h-full object-cover"
       />
       {/* Cinematic vignette for high text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/65 via-[#101010]/35 to-[#101010]/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/55 via-[#101010]/25 to-[#101010]/75" />
     </div>
   );
 }
