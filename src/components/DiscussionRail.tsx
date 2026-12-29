@@ -52,6 +52,7 @@ function DiscussionCard({
       id={`discussion-panel-${area.index}`}
       role="tabpanel"
       aria-labelledby={`discussion-tab-${area.index}`}
+      tabIndex={-1}
       onClick={onSelect}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
