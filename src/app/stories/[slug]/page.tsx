@@ -106,6 +106,8 @@ function renderStoryBlocks(markdown: string) {
   });
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const story = await getPublishedStoryBySlug(slug);
@@ -123,6 +125,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: story.title,
     description,
+    alternates: {
+      canonical: `/stories/${story.slug}`,
+    },
     openGraph: {
       title: story.title,
       description,

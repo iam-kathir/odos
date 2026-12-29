@@ -8,7 +8,6 @@ import { ScrollVideoBackdrop } from "@/motion/ScrollVideoBackdrop";
 import { MagneticButton } from "@/motion/MagneticButton";
 import { AccordionItem } from "@/motion/AccordionItem";
 import { CopyShareButton } from "@/motion/CopyShareButton";
-import { Hero3DWrapper } from "@/scenes/Hero3DWrapper";
 import { Navbar } from "@/components/Navbar";
 import { DiscussionRail } from "@/components/DiscussionRail";
 import { EpisodeRail } from "@/components/EpisodeRail";
@@ -45,8 +44,32 @@ export default async function HomePage() {
     { label: "Spotify", url: settings.spotify_url },
   ].filter((item): item is { label: string; url: string } => Boolean(item.url));
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: `${ODOS_SITE.organisation}, ${ODOS_SITE.institution}`,
+        url: siteUrl,
+      },
+      {
+        "@type": "PodcastSeries",
+        name: ODOS_SITE.fullTitle,
+        description: ODOS_SITE.heroSubtitle,
+        url: siteUrl,
+      },
+    ],
+  };
+
   return (
     <SmoothScrollProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="odos-grain relative min-h-screen text-[#F5F0E8]">
         <ScrollAtmosphere />
         <ScrollVideoBackdrop />
@@ -54,7 +77,7 @@ export default async function HomePage() {
         <ScrollProgressBar />
 
         <ScrollChoreography>
-          <main className="relative z-10">
+          <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
             {/* Beat 1: Full-Bleed Architectural Hero over Scroll-Scrubbed Video */}
             <section
               data-beat="01"
@@ -145,12 +168,12 @@ export default async function HomePage() {
               </span>
               <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
                 <div className="beat-stagger lg:col-span-5 space-y-4">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#D85A17] font-medium">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B44510] font-semibold">
                     02 // About the Show
                   </p>
                   <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
                     Clarity{" "}
-                    <span className="font-serif-accent italic font-normal text-[#D85A17]">
+                    <span className="font-serif-accent italic font-normal text-[#B44510]">
                       over hype.
                     </span>
                   </h2>
@@ -170,7 +193,7 @@ export default async function HomePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#101010]/15">
                     {WHAT_WE_LOOK_FOR.map((item, idx) => (
                       <div key={item} className="beat-stagger space-y-2 pt-2">
-                        <span className="font-mono-tech text-xs text-[#D85A17] font-medium">
+                        <span className="font-mono-tech text-xs text-[#B44510] font-semibold">
                           0{idx + 1}
                         </span>
                         <p className="text-sm font-medium text-[#101010] leading-relaxed">
@@ -329,36 +352,36 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* Beat 8: Released Episodes */}
-            <section
-              data-beat="08"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/40"
-            >
-              <div className="max-w-7xl mx-auto space-y-8">
-                <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-                  <div className="space-y-3">
-                    <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
-                      08 // Released Episodes
-                    </p>
-                    <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em]">
-                      {episodes.length > 0
-                        ? "Latest conversations."
-                        : "First interviews are in production."}
-                    </h2>
+            {/* Beat 8: Released Episodes (shown only when episodes are published) */}
+            {episodes.length > 0 && (
+              <section
+                data-beat="08"
+                className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/40"
+              >
+                <div className="max-w-7xl mx-auto space-y-8">
+                  <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div className="space-y-3">
+                      <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
+                        08 // Released Episodes
+                      </p>
+                      <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em]">
+                        Latest conversations.
+                      </h2>
+                    </div>
+                    <Link
+                      href="/episodes"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#F47735] hover:text-[#FF9B62] transition-colors"
+                    >
+                      Explore Episode Archive <ArrowUpRight className="w-4 h-4" />
+                    </Link>
                   </div>
-                  <Link
-                    href="/episodes"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#F47735] hover:text-[#FF9B62] transition-colors"
-                  >
-                    Explore Episode Archive <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
 
-                <div className="beat-stagger">
-                  <EpisodeRail episodes={episodes} />
+                  <div className="beat-stagger">
+                    <EpisodeRail episodes={episodes} />
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* Beat 9: Blogs & Startup Stories */}
             <section

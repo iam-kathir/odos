@@ -17,13 +17,21 @@ export function AccordionItem({
 }: AccordionItemProps) {
   const [open, setOpen] = useState(defaultOpen);
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen((prev) => !prev);
+    }
+  };
+
   return (
     <div className="border-b border-[#F5F0E8]/10">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={handleKeyDown}
         aria-expanded={open}
-        className="w-full py-5 flex items-center justify-between gap-4 text-left group min-h-[56px]"
+        className="w-full py-5 flex items-center justify-between gap-4 text-left group min-h-[56px] focus-visible:outline-2 focus-visible:outline-[#F47735] focus-visible:outline-offset-2 rounded-sm"
       >
         <span className="text-base sm:text-lg font-medium text-[#F5F0E8] group-hover:text-[#FF9B62] transition-colors">
           {question}

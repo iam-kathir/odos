@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { MagneticButton } from "@/motion/MagneticButton";
@@ -15,6 +15,47 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const drawer = drawerRef.current;
+    const focusables = drawer
+      ? Array.from(
+          drawer.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        )
+      : [];
+
+    focusables[0]?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMobileOpen(false);
+        toggleBtnRef.current?.focus();
+        return;
+      }
+
+      if (e.key === "Tab" && focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-[#F5F0E8]/10 bg-[#101010]/85 backdrop-blur-md">
@@ -32,7 +73,10 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm text-[#A5A19A]">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8 text-sm text-[#A5A19A]"
+        >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -53,11 +97,13 @@ export function Navbar() {
           </MagneticButton>
 
           <button
+            ref={toggleBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="md:hidden w-10 h-10 rounded-full border border-[#F5F0E8]/15 flex items-center justify-center text-[#F5F0E8]"
+            className="md:hidden w-10 h-10 rounded-full border border-[#F5F0E8]/15 flex items-center justify-center text-[#F5F0E8] focus-visible:outline-2 focus-visible:outline-[#F47735]"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -67,6 +113,11 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-menu"
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -78,11 +129,21 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2.5 text-base text-[#F5F0E8] hover:text-[#F47735] transition-colors"
+                className="block py-2.5 text-base text-[#F5F0E8] hover:text-[#F47735] transition-colors focus-visible:outline-2 focus-visible:outline-[#F47735] rounded-sm"
               >
                 {item.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                toggleBtnRef.current?.focus();
+              }}
+              className="mt-2 w-full py-2.5 rounded-full border border-[#F5F0E8]/15 text-xs font-mono-tech uppercase tracking-widest text-[#A5A19A] hover:text-[#F5F0E8]"
+            >
+              Close Menu
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

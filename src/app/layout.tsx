@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   },
   description:
     "A student startup interview and podcast series by the Entrepreneurship Development Cell (EDC), Coimbatore Institute of Technology.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "One Day One Startup (ODOS) | EDC, CIT",
     description:
@@ -76,9 +79,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
       className={`${bricolage.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[#101010] text-[#F5F0E8] selection:bg-[#F47735] selection:text-[#101010]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#F47735] focus:text-[#101010] focus:font-semibold focus:text-sm"
+        >
+          Skip to main content
+        </a>
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

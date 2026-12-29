@@ -54,6 +54,8 @@ function isSafeHttpUrl(url: string | null): url is string {
   }
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const episode = await getPublishedEpisodeBySlug(slug);
@@ -75,6 +77,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${epLabel}: ${episode.title}`,
     description,
+    alternates: {
+      canonical: `/episodes/${episode.slug}`,
+    },
     openGraph: {
       title: `${epLabel}: ${episode.title}`,
       description,

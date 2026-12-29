@@ -7,6 +7,9 @@ export const metadata = {
   title: "Register",
   description:
     "Register your startup idea for One Day One Startup (ODOS) by EDC, CIT.",
+  alternates: {
+    canonical: "/register",
+  },
 };
 
 export default async function RegisterPage() {

@@ -3,10 +3,15 @@ import { ArrowLeft, ArrowUpRight, Clock, Mic, Video } from "lucide-react";
 import { getPublishedEpisodes } from "@/lib/data/publicQueries";
 import type { VideoStatus } from "@/lib/supabase/database.types";
 
+export const revalidate = 60;
+
 export const metadata = {
   title: "Episodes",
   description:
     "Published episodes from One Day One Startup (ODOS), EDC, Coimbatore Institute of Technology.",
+  alternates: {
+    canonical: "/episodes",
+  },
 };
 
 function formatDuration(seconds: number | null): string | null {
