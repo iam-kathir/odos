@@ -4,6 +4,7 @@ import { SmoothScrollProvider } from "@/motion/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/motion/ScrollProgressBar";
 import { ScrollChoreography } from "@/motion/ScrollChoreography";
 import { ScrollAtmosphere } from "@/motion/ScrollAtmosphere";
+import { ScrollVideoBackdrop } from "@/motion/ScrollVideoBackdrop";
 import { MagneticButton } from "@/motion/MagneticButton";
 import { AccordionItem } from "@/motion/AccordionItem";
 import { CopyShareButton } from "@/motion/CopyShareButton";
@@ -11,6 +12,7 @@ import { Hero3DWrapper } from "@/scenes/Hero3DWrapper";
 import { Navbar } from "@/components/Navbar";
 import { DiscussionRail } from "@/components/DiscussionRail";
 import { EpisodeRail } from "@/components/EpisodeRail";
+import { PinnedStoryStage } from "@/components/PinnedStoryStage";
 import {
   ODOS_SITE,
   WHAT_WE_LOOK_FOR,
@@ -47,6 +49,7 @@ export default async function HomePage() {
     <SmoothScrollProvider>
       <div className="odos-grain relative min-h-screen text-[#F5F0E8]">
         <ScrollAtmosphere />
+        <ScrollVideoBackdrop />
         <Navbar />
         <ScrollProgressBar />
 
@@ -250,47 +253,8 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* Beat 5: Full-Bleed Signature Orange Chapter (How Participation Works) */}
-            <section
-              id="how"
-              data-beat="05"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 bg-[#F47735] text-[#101010]"
-            >
-              <div className="max-w-7xl mx-auto space-y-12 relative z-10">
-                <div className="beat-stagger space-y-4">
-                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#101010]/75 font-semibold">
-                    05 // How It Works
-                  </p>
-                  <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.06]">
-                    From idea to{" "}
-                    <span className="font-serif-accent italic font-normal">
-                      published story.
-                    </span>
-                  </h2>
-                  <div className="h-[2px] w-full bg-[#101010]/20 overflow-hidden rounded-full">
-                    <div className="steps-progress-line h-full w-full bg-[#101010] origin-left" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#101010]/20 border-y border-[#101010]/20">
-                  {PARTICIPATION_STEPS.map((item) => (
-                    <div
-                      key={item.step}
-                      className="beat-stagger py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-4"
-                    >
-                      <span className="font-mono-tech text-xs font-semibold text-[#101010]/75">
-                        STEP // {item.step}
-                      </span>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#101010]/85 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+            {/* Beat 5: Pinned Signature Orange Storytelling Stage */}
+            <PinnedStoryStage steps={PARTICIPATION_STEPS} />
 
             {/* Beat 6: Become a Guest */}
             <section
