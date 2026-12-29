@@ -175,7 +175,7 @@ export default async function HomePage() {
             {/* Beat 3: Current Ongoing Series (Dark Obsidian Editorial List) */}
             <section
               data-beat="03"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
             >
               <span
                 aria-hidden="true"
@@ -227,7 +227,7 @@ export default async function HomePage() {
             <section
               id="areas"
               data-beat="04"
-              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#151515]/90"
+              className="beat-section relative overflow-hidden py-24 sm:py-32 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/35"
             >
               <div className="max-w-7xl mx-auto space-y-10 relative z-10">
                 <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -259,9 +259,9 @@ export default async function HomePage() {
             {/* Beat 6: Become a Guest */}
             <section
               data-beat="06"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/40"
             >
-              <div className="beat-stagger max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-6 border-b border-[#F5F0E8]/10">
+              <div className="beat-stagger max-w-7xl mx-auto rounded-3xl odos-glass p-8 sm:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <div className="space-y-4 max-w-2xl">
                   <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F47735]">
                     06 // Become a Guest
@@ -294,7 +294,7 @@ export default async function HomePage() {
             {/* Beat 7: Rules and Regulations (FAQ Accordion) */}
             <section
               data-beat="07"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#141414]/90"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
             >
               <div className="beat-stagger max-w-4xl mx-auto space-y-8">
                 <div className="space-y-3">
@@ -321,7 +321,7 @@ export default async function HomePage() {
             {/* Beat 8: Released Episodes */}
             <section
               data-beat="08"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/40"
             >
               <div className="max-w-7xl mx-auto space-y-8">
                 <div className="beat-stagger flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -352,7 +352,7 @@ export default async function HomePage() {
             {/* Beat 9: Blogs & Startup Stories */}
             <section
               data-beat="09"
-              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#151515]/90"
+              className="beat-section py-24 sm:py-28 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
             >
               <div className="max-w-7xl mx-auto space-y-8">
                 <div className="beat-stagger space-y-3">
@@ -405,7 +405,7 @@ export default async function HomePage() {
             {/* Beat 10: Social Media Presence */}
             <section
               data-beat="10"
-              className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/95"
+              className="beat-section py-16 px-5 sm:px-8 border-b border-[#F5F0E8]/10 bg-[#101010]/45"
             >
               <div className="beat-stagger max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>

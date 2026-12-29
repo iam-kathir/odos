@@ -11,9 +11,9 @@ interface ScrollVideoBackdropProps {
 }
 
 /**
- * Apple-style scroll-scrubbed background video layer.
- * Drop a Google Flow / Veo MP4 at `public/media/odos-story.mp4` (or pass a URL)
- * and the video scrubs smoothly forward & backward with page scroll.
+ * Scroll-scrubbed 1080p background video layer.
+ * Uses smooth targetTime interpolation + GSAP ScrollTrigger so the video
+ * flows forward and backward cleanly behind frosted glassmorphism panels.
  */
 export function ScrollVideoBackdrop({
   videoSrc = "/media/odos-story.mp4",
@@ -28,42 +28,55 @@ export function ScrollVideoBackdrop({
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
 
     let ctx: gsap.Context | null = null;
+    let rafId = 0;
+    let targetTime = 0;
 
     const onLoadedMetadata = () => {
       if (!Number.isFinite(video.duration) || video.duration <= 0) return;
       setReady(true);
 
+      if (prefersReducedMotion) {
+        video.currentTime = 0;
+        return;
+      }
+
       ctx = gsap.context(() => {
-        const proxy = { time: 0 };
-        gsap.to(proxy, {
-          time: video.duration,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.body,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.35,
-          },
-          onUpdate: () => {
-            if (Math.abs(video.currentTime - proxy.time) > 0.03) {
-              video.currentTime = proxy.time;
-            }
+        ScrollTrigger.create({
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            targetTime = self.progress * video.duration;
           },
         });
       });
+
+      const smoothTick = () => {
+        const diff = targetTime - video.currentTime;
+        if (Math.abs(diff) > 0.015) {
+          video.currentTime += diff * 0.22;
+        }
+        rafId = requestAnimationFrame(smoothTick);
+      };
+      rafId = requestAnimationFrame(smoothTick);
     };
 
     const onError = () => setReady(false);
 
-    video.addEventListener("loadedmetadata", onLoadedMetadata);
+    if (video.readyState >= 1) {
+      onLoadedMetadata();
+    } else {
+      video.addEventListener("loadedmetadata", onLoadedMetadata);
+    }
     video.addEventListener("error", onError);
 
     return () => {
       video.removeEventListener("loadedmetadata", onLoadedMetadata);
       video.removeEventListener("error", onError);
+      if (rafId) cancelAnimationFrame(rafId);
       ctx?.revert();
     };
   }, [videoSrc]);
@@ -73,8 +86,8 @@ export function ScrollVideoBackdrop({
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 -z-[5] pointer-events-none transition-opacity duration-700 ${
-        ready ? "opacity-35" : "opacity-0"
+      className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ${
+        ready ? "opacity-75" : "opacity-0"
       }`}
     >
       <video
@@ -85,7 +98,8 @@ export function ScrollVideoBackdrop({
         preload="auto"
         className="w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/70 via-[#101010]/45 to-[#101010]/85" />
+      {/* Cinematic vignette for high text legibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/65 via-[#101010]/35 to-[#101010]/80" />
     </div>
   );
 }

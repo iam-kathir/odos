@@ -67,10 +67,10 @@ function DiscussionCard({
               transformStyle: "preserve-3d",
             }
       }
-      className={`snap-start shrink-0 w-[82vw] sm:w-[340px] rounded-2xl p-6 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F47735] focus-visible:outline-offset-2 ${
+      className={`snap-start shrink-0 w-[82vw] sm:w-[340px] rounded-2xl p-6 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F47735] focus-visible:outline-offset-2 odos-glass odos-glass-interactive ${
         isSelected
-          ? "bg-[#252525] border-[#F47735]/65 shadow-[0_14px_38px_rgba(244,119,53,0.12)]"
-          : "bg-[#181818] border-[#F5F0E8]/10 hover:border-[#F5F0E8]/30"
+          ? "!bg-[#252525]/65 !border-[#F47735]/70 shadow-[0_14px_38px_rgba(244,119,53,0.16)]"
+          : ""
       }`}
     >
       <div className="flex items-center justify-between mb-6">
