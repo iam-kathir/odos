@@ -6,99 +6,173 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ScrollVideoBackdropProps {
-  videoSrc?: string | null;
+const TOTAL_FRAMES = 150;
+
+function frameUrl(index: number): string {
+  const num = String(index + 1).padStart(4, "0");
+  return `/media/frames/frame_${num}.webp`;
+}
+
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  cw: number,
+  ch: number
+) {
+  const iw = img.naturalWidth || 1280;
+  const ih = img.naturalHeight || 720;
+  const scale = Math.max(cw / iw, ch / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (cw - dw) * 0.5;
+  const dy = (ch - dh) * 0.5;
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+
+function findNearestLoaded(
+  frames: (HTMLImageElement | null)[],
+  target: number
+): HTMLImageElement | null {
+  if (frames[target]) return frames[target];
+  for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+    const right = target + offset;
+    if (right < TOTAL_FRAMES && frames[right]) return frames[right];
+    const left = target - offset;
+    if (left >= 0 && frames[left]) return frames[left];
+  }
+  return null;
 }
 
 /**
- * Scroll-scrubbed 1080p background video layer.
- * Uses smooth targetTime interpolation + GSAP ScrollTrigger so the video
- * flows forward and backward cleanly behind frosted glassmorphism panels.
+ * 60fps Apple-grade Canvas Frame Sequence Scrubber.
+ * Eliminates HTML5 <video> seek decode stalls by preloading WebP frames
+ * progressively and drawing only when the active frame changes.
  */
-export function ScrollVideoBackdrop({
-  videoSrc = "/media/odos-story.mp4",
-}: ScrollVideoBackdropProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+export function ScrollVideoBackdrop() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !videoSrc) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let ctx: gsap.Context | null = null;
+    let disposed = false;
+    const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
+    let targetFrame = 0;
+    let currentFrame = 0;
+    let lastDrawn = -1;
     let rafId = 0;
-    let targetTime = 0;
+    let gsapCtx: gsap.Context | null = null;
 
-    const onLoadedMetadata = () => {
-      if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-      setReady(true);
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      lastDrawn = -1;
+    };
 
-      if (prefersReducedMotion) {
-        video.currentTime = 0;
-        return;
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const drawFrame = (idx: number) => {
+      const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, idx));
+      const img = findNearestLoaded(frames, clamped);
+      if (!img) return;
+      drawCover(ctx, img, canvas.width, canvas.height);
+      lastDrawn = clamped;
+    };
+
+    const loadSingle = (idx: number): Promise<void> =>
+      new Promise((resolve) => {
+        if (disposed || frames[idx]) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          if (!disposed) {
+            frames[idx] = img;
+            if (idx === 0) {
+              setReady(true);
+              drawFrame(0);
+            }
+          }
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = frameUrl(idx);
+      });
+
+    // Prioritize frame 0, then coarse keyframes, then fill remaining frames in small batches
+    const loadSequence = async () => {
+      await loadSingle(0);
+      if (disposed || prefersReducedMotion) return;
+
+      const keyIndices: number[] = [];
+      for (let i = 5; i < TOTAL_FRAMES; i += 5) keyIndices.push(i);
+      await Promise.all(keyIndices.map(loadSingle));
+
+      const rest: number[] = [];
+      for (let i = 1; i < TOTAL_FRAMES; i++) {
+        if (i % 5 !== 0) rest.push(i);
       }
 
-      ctx = gsap.context(() => {
+      const batchSize = 8;
+      for (let i = 0; i < rest.length; i += batchSize) {
+        if (disposed) break;
+        await Promise.all(rest.slice(i, i + batchSize).map(loadSingle));
+      }
+    };
+
+    loadSequence();
+
+    if (!prefersReducedMotion) {
+      gsapCtx = gsap.context(() => {
         ScrollTrigger.create({
           trigger: document.body,
           start: "top top",
           end: "bottom bottom",
           scrub: true,
           onUpdate: (self) => {
-            targetTime = self.progress * video.duration;
+            targetFrame = self.progress * (TOTAL_FRAMES - 1);
           },
         });
       });
 
-      const smoothTick = () => {
-        const diff = targetTime - video.currentTime;
-        if (Math.abs(diff) > 0.015) {
-          video.currentTime += diff * 0.22;
+      const tick = () => {
+        currentFrame += (targetFrame - currentFrame) * 0.22;
+        const rounded = Math.round(currentFrame);
+        if (rounded !== lastDrawn) {
+          drawFrame(rounded);
         }
-        rafId = requestAnimationFrame(smoothTick);
+        rafId = requestAnimationFrame(tick);
       };
-      rafId = requestAnimationFrame(smoothTick);
-    };
-
-    const onError = () => setReady(false);
-
-    if (video.readyState >= 1) {
-      onLoadedMetadata();
-    } else {
-      video.addEventListener("loadedmetadata", onLoadedMetadata);
+      rafId = requestAnimationFrame(tick);
     }
-    video.addEventListener("error", onError);
 
     return () => {
-      video.removeEventListener("loadedmetadata", onLoadedMetadata);
-      video.removeEventListener("error", onError);
+      disposed = true;
+      window.removeEventListener("resize", resizeCanvas);
       if (rafId) cancelAnimationFrame(rafId);
-      ctx?.revert();
+      gsapCtx?.revert();
     };
-  }, [videoSrc]);
-
-  if (!videoSrc) return null;
+  }, []);
 
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-700 ${
+      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${
         ready ? "opacity-85" : "opacity-0"
       }`}
     >
-      <video
-        ref={videoRef}
-        src={videoSrc}
-        muted
-        playsInline
-        preload="auto"
-        className="w-full h-full object-cover"
-      />
-      {/* Cinematic vignette for high text legibility */}
+      <canvas ref={canvasRef} className="w-full h-full block" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/55 via-[#101010]/25 to-[#101010]/75" />
     </div>
   );
