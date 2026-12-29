@@ -92,6 +92,17 @@ export function EpisodeRail({
 }: {
   episodes: PublicEpisodeWithGuest[];
 }) {
+  if (episodes.length === 0) {
+    return <SeasonPlaceholderCard />;
+  }
+  return <EpisodeRailGallery episodes={episodes} />;
+}
+
+function EpisodeRailGallery({
+  episodes,
+}: {
+  episodes: PublicEpisodeWithGuest[];
+}) {
   const prefersReducedMotion = useReducedMotion();
   const railRef = useRef<HTMLDivElement>(null);
   const dragState = useRef({
@@ -123,10 +134,6 @@ export function EpisodeRail({
     window.addEventListener("resize", updateScrollControls);
     return () => window.removeEventListener("resize", updateScrollControls);
   }, [episodes.length, updateScrollControls]);
-
-  if (episodes.length === 0) {
-    return <SeasonPlaceholderCard />;
-  }
 
   const scrollByCard = (direction: -1 | 1) => {
     const rail = railRef.current;
